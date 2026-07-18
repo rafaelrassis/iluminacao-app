@@ -25,3 +25,7 @@ Thumbs.db
 # IDEs
 .vscode/
 .idea/
+
+# Next.js
+.next/
+*.tsbuildinfo

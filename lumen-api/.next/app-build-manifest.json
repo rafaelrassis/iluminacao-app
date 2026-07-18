@@ -1,9 +1,0 @@
-{
-  "pages": {
-    "/api/analisar/route": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/api/analisar/route.js"
-    ]
-  }
-}
