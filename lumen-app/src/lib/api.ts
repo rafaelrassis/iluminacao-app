@@ -60,8 +60,11 @@ export async function pedirAnalise(estado: EstadoWizard, estilo: string | null):
   }
 
   if (!resposta.ok) {
+    // Sem `erro` no corpo = a resposta não veio da rota do lumen-api (crash na
+    // inicialização, timeout ou 404 da plataforma) — o código HTTP identifica a camada.
     throw new ErroApi(
-      json.erro ?? "O servidor não conseguiu analisar agora. Tente de novo em instantes.",
+      json.erro ??
+        `O servidor não conseguiu analisar agora (código ${resposta.status}). Tente de novo em instantes.`,
       resposta.status
     );
   }
